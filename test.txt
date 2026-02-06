@@ -1,0 +1,32 @@
+Voici un exemple complet et robuste en C pour lire un fichier avec scanf.
+On utilise fopen pour ouvrir le fichier, puis fscanf (équivalent de scanf mais pour un flux de fichier) pour lire son contenu.
+
+Exemple : lecture de données formatées depuis un fichier
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    FILE *fichier;
+    char nom[50];
+    int age;
+    float taille;
+
+    // Ouverture du fichier en lecture
+    fichier = fopen("donnees.txt", "r");
+    if (fichier == NULL) {
+        perror("Erreur lors de l'ouverture du fichier");
+        return EXIT_FAILURE;
+    }
+
+    // Lecture ligne par ligne avec fscanf
+    // Exemple de format attendu : "Jean 25 1.75"
+    while (fscanf(fichier, "%49s %d %f", nom, &age, &taille) == 3) {
+        printf("Nom: %s | Âge: %d | Taille: %.2f m\n", nom, age, taille);
+    }
+
+    // Fermeture du fichier
+    fclose(fichier);
+
+    return EXIT_SUCCESS;
+}
+
